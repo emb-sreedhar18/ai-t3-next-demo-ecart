@@ -1,0 +1,52 @@
+{
+  "name": "next_ecart",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -k -n web,api \"next dev\" \"tsx watch src/server/index.ts\"",
+    "dev:web": "next dev",
+    "dev:api": "tsx watch src/server/index.ts",
+    "build": "next build",
+    "start": "concurrently -k -n web,api \"next start\" \"tsx src/server/index.ts\"",
+    "seed": "tsx src/server/seed.ts",
+    "lint": "eslint",
+    "test": "npm run test:shop && npm run test:legacy",
+    "test:shop": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand",
+    "test:legacy": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "concurrently": "^9.2.1",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "mongodb": "^7.0.0",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tsx": "^4.21.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/node": "^24.19.5",
+    "@types/express": "^5.0.6",
+    "@types/jest": "^30.0.0",
+    "@types/supertest": "^6.0.3",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.1",
+    "jsdom": "^31.3.0",
+    "jest": "^30.2.0",
+    "jest-environment-jsdom": "^30.2.0",
+    "mongodb-memory-server": "^11.0.0",
+    "supertest": "^7.1.4",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  }
+}

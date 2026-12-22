@@ -1,0 +1,12 @@
+import type { Product } from "../features/shop/domain/shop";
+
+export const catalog: Product[] = [
+  { id: "sound-one", name: "Sound One Headphones", category: "Electronics", price: 12900, kind: "headphones", color: "#394d40", background: "#e9ede6", badge: "Bestseller", description: "Your own little world. Wireless over-ear headphones with soft cushions, active noise cancellation, and up to 30 hours of listening." },
+  { id: "daily-pack", name: "The Daily Backpack", category: "Accessories", price: 6800, kind: "backpack", color: "#b58e65", background: "#f0e9df", badge: "New arrival", description: "Made for wherever your day takes you. A water-resistant everyday backpack with a padded laptop sleeve and thoughtfully placed pockets." },
+  { id: "arc-lamp", name: "Arc Table Lamp", category: "Home & Living", price: 8500, kind: "lamp", color: "#cd734e", background: "#f4e7dd", description: "A warmer kind of workspace. A sculptural metal lamp with a soft, dimmable glow and a satisfying tactile switch. LED bulb included." },
+  { id: "weekend-sneaker", name: "Weekend Sneakers", category: "Footwear", price: 9500, kind: "sneakers", color: "#e7e2d3", background: "#e9ece8", description: "Take the scenic route. Lightweight everyday sneakers with a breathable canvas upper and a cushioned sole. Demo size: US 9." },
+  { id: "minimal-watch", name: "Everyday Watch", category: "Accessories", price: 11000, kind: "watch", color: "#96785d", background: "#ede7df", description: "Time, simply told. A clean analog face, brushed steel case, and supple adjustable strap. Water resistant for everyday adventures." },
+  { id: "studio-chair", name: "Studio Lounge Chair", category: "Home & Living", price: 24900, kind: "chair", color: "#72806a", background: "#e8ebe3", badge: "Our favorite", description: "Your new favorite corner. A compact lounge chair with a solid oak frame and textured, supportive upholstery. Made for slow mornings." },
+  { id: "go-bottle", name: "On-the-Go Bottle", category: "Accessories", price: 3200, kind: "bottle", color: "#b58c70", background: "#f0e6dd", description: "A little less single-use. A 750 ml insulated stainless steel bottle that keeps drinks cold for 24 hours or hot for 12." },
+  { id: "type-keyboard", name: "Type Mechanical Keyboard", category: "Electronics", price: 8900, kind: "keyboard", color: "#d0c8b7", background: "#e9e9e3", description: "Find your flow. A compact wireless mechanical keyboard with quiet tactile switches, warm neutral keycaps, and USB-C charging." },
+];
