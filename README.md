@@ -66,6 +66,17 @@ Use `admin` / `admin` to open the demo dashboard at [http://localhost:3000/login
 - The storefront communicates with Express through same-origin Next.js rewrites.
 - The seed command adds missing sample products without changing existing products or orders.
 
+## Quick verification
+
+After the development or production services start, verify the app with:
+
+```powershell
+Invoke-WebRequest -UseBasicParsing http://localhost:3000/login
+Invoke-WebRequest -UseBasicParsing http://localhost:3000/api/shop/health
+```
+
+The storefront should return HTTP 200, and the shop health endpoint should return `{"status":"ok"}`.
+
 For a production build and run:
 
 ```powershell
