@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Toast from "../../../components/toast";
 import { categories, MAX_QUANTITY, money } from "../domain/shop";
 import { useStorefront } from "../hooks/use-storefront";
 import ProductArt from "./product-art";
@@ -21,7 +22,7 @@ function CartConflictPrompt({ canUseOther, disabled, onChoose }: {
 export default function Storefront() {
   const {
     products, loading, loadError, query, setQuery, category, setCategory, sort, setSort,
-    cart, notice, setNotice, cartConflict, resolveCartConflict, bagOpen, selected, setSelected,
+    cart, toast, dismissToast, cartConflict, resolveCartConflict, bagOpen, selected, setSelected,
     checkout, setCheckout, customer, updateCustomer, submitting, checkoutError, orderConflict, startNewOrder,
     retryWarning, receipt, receiptWarning, cartProducts, itemCount, subtotal, shipping, visible,
     addToCart, decreaseFromCart, removeFromCart, placeOrder, openBag, closeBag, showAllProducts, retry,
@@ -71,7 +72,7 @@ export default function Storefront() {
         <section id="our-story" className="story"><div className="story-symbol"><Icon name="leaf" size={50} /></div><div><p className="eyebrow">A LITTLE MORE INTENTION</p><h2>Fewer things. Better things.</h2><p>We believe the things you use every day should feel a little special.<br className="desktop-break" /> Nothing complicated. Just useful, beautiful essentials you&apos;ll reach for again and again.</p></div><a href="#collection">Find your everyday <Icon name="arrow" size={18} /></a></section>
       </main>
       <footer className="shop-footer"><Link href="/" className="brand" aria-label="next_ecart home">next_ecart<span className="brand-dot">.</span></Link><p>Good things for the everyday.</p><span>&copy; next_ecart &middot; A demo store. No real payments.</span><a href="#collection">Back to the good stuff &uarr;</a></footer>
-      <div className="shop-notice" role="status" aria-live="polite">{notice && <><Icon name="check" size={17} /><span>{notice}</span><button aria-label="Dismiss notification" onClick={() => setNotice("")}><Icon name="close" size={16} /></button></>}</div>
+      <Toast toast={toast} onDismiss={dismissToast} />
       {cartConflict && !bagOpen && !selected && <CartConflictPrompt canUseOther={Boolean(cartConflict.items)} disabled={submitting} onChoose={resolveCartConflict} />}
 
       {selected && <ShopDialog title={selected.name} onClose={() => setSelected(null)} wide>{cartConflict && <CartConflictPrompt canUseOther={Boolean(cartConflict.items)} disabled={submitting} onChoose={resolveCartConflict} />}<div className="detail-layout"><div className="detail-art" style={{ background: selected.background }}><ProductArt kind={selected.kind} color={selected.color} /></div><div className="detail-copy"><p className="eyebrow">{selected.category}</p><h3>{selected.name}</h3><strong>{money(selected.price)}</strong><p>{selected.description}</p><p className="muted">Free shipping from $100. All prices in USD.</p><button className="primary-button" disabled={Boolean(cartConflict)} onClick={() => { addToCart(selected); setSelected(null); }}>Add to bag <Icon name="plus" size={18} /></button></div></div></ShopDialog>}

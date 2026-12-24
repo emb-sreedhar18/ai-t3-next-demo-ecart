@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { useToast, type ToastVariant } from "../../../hooks/use-toast";
 import { MAX_QUANTITY, shippingFor, type CartItem, type Customer, type OrderReceipt, type Product } from "../domain/shop";
 import { fetchProducts, OrderConflictError, submitOrder } from "../services/shop-service";
 import { CART_KEY, COMPLETED_CART_KEY, PENDING_ORDER_KEY, parseCart, sameCart } from "../utils/cart";
@@ -17,7 +18,11 @@ export function useStorefront() {
   const [category, setCategory] = useState("All");
   const [sort, setSort] = useState("featured");
   const [cart, setCart] = useState<CartItem[]>([]);
-  const [notice, setNotice] = useState("");
+  const { toast, showToast, dismissToast } = useToast();
+  const setNotice = useCallback((message: string, variant: ToastVariant = "warning") => {
+    if (message) showToast(message, variant, variant === "warning" ? null : undefined);
+    else dismissToast();
+  }, [showToast, dismissToast]);
   const [cartConflict, setCartConflictState] = useState<CartConflict | null>(null);
   const [bagOpen, setBagOpen] = useState(false);
   const [selected, setSelected] = useState<Product | null>(null);
@@ -95,7 +100,7 @@ export function useStorefront() {
               lastStoredRef.current = null;
               dirtyRef.current = false;
               sessionStorage.removeItem(COMPLETED_CART_KEY);
-              setNotice("Your previously confirmed bag was cleared.");
+              setNotice("Your previously confirmed bag was cleared.", "success");
             } catch {
               setNotice("Your confirmed bag was not restored, but may reappear if browser storage remains blocked.");
             }
@@ -113,7 +118,7 @@ export function useStorefront() {
     }
     void load();
     return () => controller.abort();
-  }, [attempt, applyCart]);
+  }, [attempt, applyCart, setNotice]);
 
   useEffect(() => {
     if (loading || loadError) return;
@@ -129,7 +134,7 @@ export function useStorefront() {
     }
     window.addEventListener("storage", onStorage);
     return () => window.removeEventListener("storage", onStorage);
-  }, [products, loading, loadError, considerExternalCart]);
+  }, [products, loading, loadError, considerExternalCart, setNotice]);
 
   function checkSavedCart(): boolean {
     if (conflictRef.current) return false;
@@ -169,7 +174,7 @@ export function useStorefront() {
       localStorage.setItem(CART_KEY, raw);
       lastStoredRef.current = raw;
       dirtyRef.current = false;
-      setNotice(message);
+      setNotice(message, "success");
       clearCompletedMarker();
     } catch {
       dirtyRef.current = true;
@@ -214,7 +219,7 @@ export function useStorefront() {
       }
       dirtyRef.current = false;
       setConflict(null);
-      setNotice(useOther ? "Using the bag saved by the other tab." : "Keeping this tab's bag.");
+      setNotice(useOther ? "Using the bag saved by the other tab." : "Keeping this tab's bag.", "info");
       if (!useOther) clearCompletedMarker();
     } catch {
       setNotice("Could not resolve the bag conflict because browser storage is unavailable.");
@@ -333,7 +338,7 @@ export function useStorefront() {
 
   return {
     products, loading, loadError, query, setQuery, category, setCategory, sort, setSort,
-    cart, notice, setNotice, cartConflict, resolveCartConflict, bagOpen, selected, setSelected,
+    cart, toast, dismissToast, cartConflict, resolveCartConflict, bagOpen, selected, setSelected,
     checkout, setCheckout, customer, updateCustomer, submitting, checkoutError, orderConflict, startNewOrder,
     retryWarning, receipt, receiptWarning, cartProducts, itemCount, subtotal, shipping, visible,
     addToCart, decreaseFromCart, removeFromCart, placeOrder, openBag, closeBag, showAllProducts, retry,

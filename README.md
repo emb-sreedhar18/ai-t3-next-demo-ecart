@@ -7,12 +7,21 @@ The application includes a responsive storefront, a persistent shopping bag, val
 > [!IMPORTANT]
 > This is a demo, not a production storefront. It does not collect payments or reserve inventory, and it does not include tax, fulfillment, customer accounts, or real authentication. Use sample checkout information.
 
+## UI theme
+
+The interface uses a saffron-and-blue Tailwind theme with neutral slate surfaces. The palette is defined once in `src/app/globals.css`; use the `saffron-*`, `blue-*`, and `slate-*` utility tokens instead of raw colors.
+
+- Blue is used for primary actions, links, headings, and focus accents.
+- Saffron is used for highlights, accents, and secondary calls to action.
+- The login card uses a saffron top border and a blue primary button.
+- Layouts are mobile-first and include dark-mode variants and visible keyboard focus states.
+
 ## Application routes
 
 | Route | Description |
 | --- | --- |
 | `/` | Storefront, search, category filters, sorting, product details, bag, and checkout |
-| `/login` | Demo sign-in screen |
+| `/login` | Demo sign-in screen using the saffron-and-blue login card |
 | `/dashboard` | Protected demo dashboard |
 | `/dashboard/users` | Demo user list |
 | `/dashboard/users/add` | Add a demo user |
@@ -50,10 +59,19 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+Use `admin` / `admin` to open the demo dashboard at [http://localhost:3000/login](http://localhost:3000/login).
+
 - Next.js runs on port `3000`.
 - Express runs on `127.0.0.1:4000` by default.
 - The storefront communicates with Express through same-origin Next.js rewrites.
 - The seed command adds missing sample products without changing existing products or orders.
+
+For a production build and run:
+
+```powershell
+npm.cmd run build
+npm.cmd start
+```
 
 MongoDB credentials are server-only. The Express backend exits clearly if `MONGODB_URI` is missing or MongoDB cannot be reached.
 
@@ -101,6 +119,10 @@ __tests__/                     Cross-feature integration and route tests
 
 The browser uses feature-specific services and same-origin requests through Next.js rewrites. MongoDB credentials never reach the client. The shop domain contains only browser/server-safe types and pricing helpers; database and order code stays in `src/server`. A separate Express service is used rather than a custom Next.js server, keeping standard Next.js build/start behavior. Product prices are read from MongoDB at checkout, never trusted from the browser. Order line items snapshot names and prices.
 
+### Toast notifications
+
+Client components can pair `useToast()` from `src/hooks/use-toast.ts` with `<Toast toast={toast} onDismiss={dismissToast} />`. Call `showToast(message, variant)` with `success`, `error`, `info`, or `warning`. Notifications are dismissible and expire after eight seconds; pass a duration in milliseconds as the third argument, or `null` for important messages that must remain visible. Showing another message replaces the current one and restarts its timer.
+
 ### Shop API
 
 | Method | Path | Response |
@@ -144,6 +166,8 @@ The bag is stored in local storage. Changes from another tab are synchronized wh
 | `npm test` | Jest shop tests, then original Vitest regression suite |
 | `npm run test:shop` | Jest + React Testing Library + Supertest/MongoDB |
 | `npm run test:legacy` | Original login/dashboard tests |
+
+The complete suite currently includes 43 Jest shop tests and 73 Vitest login, dashboard, and integration tests.
 
 Jest tests cover filtering/sorting, product details, cart persistence/removal/limits, storage/network failures, checkout success/failure, database persistence, shipping threshold, malformed input, and tampered client prices. Database tests use a unique test database and drop only that database afterward. Do not provide production credentials for testing.
 

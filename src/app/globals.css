@@ -10,6 +10,14 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --color-saffron-50: #fff4e5;
+  --color-saffron-500: #ff9933;
+  --color-saffron-600: #e67e00;
+  --color-saffron-700: #b45f06;
+  --color-blue-50: #eff6ff;
+  --color-blue-600: #2563eb;
+  --color-blue-700: #1d4ed8;
+  --color-blue-900: #1e3a8a;
 }
 
 @media (prefers-color-scheme: dark) {

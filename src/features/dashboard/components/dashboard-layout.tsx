@@ -27,10 +27,10 @@ function DashboardNav() {
             key={item.href}
             href={item.href}
             aria-current={active ? 'page' : undefined}
-            className={`block w-full rounded-md px-3 py-2 text-left text-sm font-medium transition-colors ${
+            className={`flex min-h-11 w-full items-center rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${
               active
-                ? 'bg-zinc-100 text-black dark:bg-zinc-800 dark:text-zinc-50'
-                : 'text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800'
+                ? 'bg-blue-50 text-blue-900 dark:bg-blue-900 dark:text-slate-100'
+                : 'text-slate-700 hover:bg-saffron-50 hover:text-blue-900 dark:text-slate-300 dark:hover:bg-blue-900 dark:hover:text-slate-100'
             }`}
           >
             {item.label}
@@ -58,24 +58,28 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
 
   return (
     <DashboardProvider username={username}>
-      <div className="flex min-h-screen w-full flex-col bg-zinc-50 font-sans dark:bg-black">
-        <header className="flex w-full items-center justify-between border-b border-black/[.08] bg-white px-6 py-4 dark:border-white/[.145] dark:bg-zinc-900">
-          <span className="text-xl font-bold text-black dark:text-zinc-50">Demo</span>
+      <div className="flex min-h-screen w-full flex-col bg-blue-50 font-sans dark:bg-blue-900">
+        <header className="flex min-h-16 w-full items-center justify-between border-b border-saffron-500 bg-white px-4 py-3 sm:px-6 dark:border-saffron-500 dark:bg-blue-900">
+          <Link href="/dashboard" className="text-xl font-bold text-blue-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 dark:text-slate-100">
+            next_ecart
+          </Link>
           <button
             type="button"
             onClick={handleLogout}
-            className="rounded-md border border-zinc-300 px-3 py-1.5 text-sm font-medium text-zinc-700 hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
+            className="min-h-11 rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-blue-700 transition-colors motion-reduce:transition-none hover:bg-saffron-50 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 dark:border-slate-500 dark:text-slate-100 dark:hover:bg-blue-900"
           >
             Log out
           </button>
         </header>
-        <div className="flex flex-1">
-          <aside className="w-56 shrink-0 space-y-1 border-r border-black/[.08] bg-white p-4 dark:border-white/[.145] dark:bg-zinc-900">
-            <Suspense fallback={null}>
-              <DashboardNav />
-            </Suspense>
+        <div className="flex flex-1 flex-col md:flex-row">
+          <aside className="border-b border-slate-200 bg-white px-4 py-3 md:w-56 md:shrink-0 md:border-r md:border-b-0 md:p-4 dark:border-slate-500 dark:bg-blue-900">
+            <nav aria-label="Dashboard navigation" className="flex gap-2 md:flex-col">
+              <Suspense fallback={null}>
+                <DashboardNav />
+              </Suspense>
+            </nav>
           </aside>
-          <main className="min-w-0 flex-1 space-y-6 p-6">{children}</main>
+          <main className="min-w-0 flex-1 space-y-6 p-4 sm:p-6 lg:p-8">{children}</main>
         </div>
       </div>
     </DashboardProvider>

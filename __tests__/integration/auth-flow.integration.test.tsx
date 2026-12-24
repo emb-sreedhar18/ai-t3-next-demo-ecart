@@ -35,7 +35,7 @@ describe('authentication flow (integration)', () => {
     await userEvent.type(screen.getByLabelText('Password'), 'wrong')
     await userEvent.click(screen.getByRole('button', { name: 'Log in' }))
 
-    expect(await screen.findByText('Invalid username or password.')).toBeTruthy()
+    expect(await screen.findByText('Incorrect username or password.')).toBeTruthy()
     expect(screen.getByRole('heading', { name: 'Log in' })).toBeTruthy()
     expect(window.sessionStorage.getItem('demo-session-user')).toBeNull()
   })

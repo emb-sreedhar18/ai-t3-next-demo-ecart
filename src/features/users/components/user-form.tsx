@@ -14,7 +14,7 @@ type UserFormProps = {
 const EMPTY_VALUES: UserInput = { username: '', fullName: '', email: '' }
 
 const inputClassName =
-  'w-full rounded-md border border-zinc-300 bg-transparent px-3 py-2 text-black focus:border-black focus:outline-none dark:border-zinc-700 dark:text-zinc-50'
+  'min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-950 outline-none transition-colors focus:border-blue-600 focus:ring-2 focus:ring-blue-600/30 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 dark:border-slate-500 dark:bg-blue-900 dark:text-slate-100'
 
 const FIELDS: { name: keyof UserInput; label: string; type: string }[] = [
   { name: 'username', label: 'Username', type: 'text' },
@@ -40,13 +40,13 @@ export default function UserForm({ initialValues = EMPTY_VALUES, submitLabel, on
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="w-full max-w-sm space-y-4 rounded-xl border border-black/[.08] bg-white p-6 dark:border-white/[.145] dark:bg-zinc-900"
+      className="w-full max-w-md space-y-5 rounded-2xl border-t-4 border-saffron-500 bg-white p-6 shadow-lg ring-1 ring-slate-200 sm:p-8 dark:bg-blue-900 dark:ring-slate-500"
     >
       {FIELDS.map((field) => {
         const inputId = `user-${field.name}`
         return (
-          <div key={field.name} className="space-y-1">
-            <label htmlFor={inputId} className="block text-sm font-medium text-zinc-700 dark:text-zinc-300">
+          <div key={field.name} className="space-y-2">
+            <label htmlFor={inputId} className="block text-sm font-medium text-slate-700 dark:text-slate-300">
               {field.label}
             </label>
             <input
@@ -71,7 +71,7 @@ export default function UserForm({ initialValues = EMPTY_VALUES, submitLabel, on
       )}
       <button
         type="submit"
-        className="w-full rounded-md bg-black px-4 py-2 font-medium text-white transition-colors hover:bg-[#383838] dark:bg-zinc-50 dark:text-black dark:hover:bg-zinc-200"
+        className="min-h-11 w-full rounded-lg bg-blue-700 px-4 py-2 font-medium text-white transition-colors motion-reduce:transition-none hover:bg-blue-900 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 disabled:opacity-60"
       >
         {submitLabel}
       </button>

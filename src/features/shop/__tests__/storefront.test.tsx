@@ -63,6 +63,9 @@ it("shows product details and adds the selected product to the bag", async () =>
   await userEvent.click(within(dialog).getByRole("button", { name: "Add to bag" }));
   expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   expect(screen.getByRole("button", { name: "Bag 1" })).toBeVisible();
+  expect(screen.getByRole("status")).toHaveTextContent("Arc Table Lamp added to your bag.");
+  await userEvent.click(screen.getByRole("button", { name: "Dismiss notification" }));
+  expect(screen.queryByText("Arc Table Lamp added to your bag.")).not.toBeInTheDocument();
 });
 
 it("restores and updates a saved bag, computes shipping, and removes products", async () => {

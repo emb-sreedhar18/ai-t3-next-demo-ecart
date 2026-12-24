@@ -87,8 +87,6 @@
 .shop-footer .brand { color: #354d31; font-size: 22px; }
 .shop-footer > span { margin-left: auto; }
 .shop-footer > a:last-child { color: #68755a; }
-.shop-notice:not(:empty) { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #2e4433; color: #fffff2; padding: 14px 18px; border-radius: 6px; display: flex; align-items: center; gap: 12px; z-index: 20; font-size: 12px; max-width: calc(100vw - 32px); width: max-content; box-shadow: 0 8px 30px #152b2425; }
-.shop-notice button { display: flex; padding: 2px; background: none; border: 0; color: inherit; }
 .shop-dialog { --ink: #263d2d; --muted: #767b71; --line: #e6e8df; color: var(--ink); background: #fbfbf7; width: min(94vw, 510px); max-height: 90dvh; margin: auto; border: 1px solid #dde2d4; border-radius: 10px; padding: 25px; font-family: Arial, Helvetica, sans-serif; font-size: 13px; box-shadow: 0 30px 90px #152b2426; }
 .shop-dialog::backdrop { background: #18251bc2; backdrop-filter: blur(4px); }
 .dialog-wide { width: min(94vw, 800px); }

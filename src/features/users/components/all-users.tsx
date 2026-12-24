@@ -4,16 +4,24 @@ import Link from 'next/link'
 import { useDashboard } from '../hooks/dashboard-context'
 
 const actionButtonClassName =
-  'rounded-md border border-zinc-300 px-2.5 py-1 text-sm font-medium text-zinc-700 hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800'
+  'inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-blue-700 transition-colors motion-reduce:transition-none hover:bg-saffron-50 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 dark:border-slate-500 dark:text-slate-100 dark:hover:bg-blue-900'
 
 export default function AllUsersPage() {
   const { users, usersLoading, usersError, deleteUser, toggleUserActive } = useDashboard()
 
   return (
-    <>
-      <h1 className="text-2xl font-semibold text-black dark:text-zinc-50">All users</h1>
+    <section className="mx-auto w-full max-w-5xl space-y-6">
+      <div className="flex items-center justify-between gap-4">
+        <div>
+          <p className="text-sm font-medium text-saffron-700 dark:text-saffron-500">Account management</p>
+          <h1 className="mt-1 text-2xl font-semibold text-blue-900 sm:text-3xl dark:text-slate-100">All users</h1>
+        </div>
+        <Link href="/dashboard/users/add" className="inline-flex min-h-11 items-center rounded-lg bg-saffron-500 px-4 py-2 text-sm font-medium text-slate-900 transition-colors motion-reduce:transition-none hover:bg-saffron-600 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">
+          Add user
+        </Link>
+      </div>
       {usersLoading ? (
-        <p className="rounded-xl border border-black/[.08] bg-white px-4 py-3 text-zinc-600 dark:border-white/[.145] dark:bg-zinc-900 dark:text-zinc-400">
+        <p className="rounded-2xl bg-white px-4 py-6 text-slate-600 ring-1 ring-slate-200 dark:bg-blue-900 dark:text-slate-300 dark:ring-slate-500">
           Loading users...
         </p>
       ) : usersError ? (
@@ -21,13 +29,13 @@ export default function AllUsersPage() {
           Could not load users: {usersError}
         </p>
       ) : users.length === 0 ? (
-        <p className="rounded-xl border border-black/[.08] bg-white px-4 py-3 text-zinc-600 dark:border-white/[.145] dark:bg-zinc-900 dark:text-zinc-400">
+        <p className="rounded-2xl bg-white px-4 py-6 text-slate-600 ring-1 ring-slate-200 dark:bg-blue-900 dark:text-slate-300 dark:ring-slate-500">
           No users yet.
         </p>
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-black/[.08] bg-white dark:border-white/[.145] dark:bg-zinc-900">
+        <div className="overflow-x-auto rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 dark:bg-blue-900 dark:ring-slate-500">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-black/[.08] text-zinc-500 dark:border-white/[.145] dark:text-zinc-400">
+            <thead className="border-b border-slate-200 text-slate-500 dark:border-slate-500 dark:text-slate-300">
               <tr>
                 <th className="px-4 py-3 font-medium">Username</th>
                 <th className="px-4 py-3 font-medium">Full name</th>
@@ -36,9 +44,9 @@ export default function AllUsersPage() {
                 <th className="px-4 py-3 font-medium">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-black/[.08] dark:divide-white/[.145]">
+            <tbody className="divide-y divide-slate-200 dark:divide-slate-500">
               {users.map((user) => (
-                <tr key={user.id} className="text-zinc-800 dark:text-zinc-200">
+                <tr key={user.id} className="text-slate-800 dark:text-slate-200">
                   <td className="px-4 py-3 font-medium">{user.username}</td>
                   <td className="px-4 py-3">{user.fullName}</td>
                   <td className="px-4 py-3">{user.email}</td>
@@ -47,7 +55,7 @@ export default function AllUsersPage() {
                       className={
                         user.active
                           ? 'rounded-full bg-green-100 px-2 py-0.5 text-green-800 dark:bg-green-900/40 dark:text-green-300'
-                          : 'rounded-full bg-zinc-200 px-2 py-0.5 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300'
+                          : 'rounded-full bg-slate-200 px-2 py-0.5 text-slate-700 dark:bg-slate-700 dark:text-slate-100'
                       }
                     >
                       {user.active ? 'Active' : 'Inactive'}
@@ -66,7 +74,7 @@ export default function AllUsersPage() {
                         onClick={() => {
                           if (window.confirm(`Delete ${user.username}?`)) deleteUser(user.id)
                         }}
-                        className="rounded-md border border-red-300 px-2.5 py-1 text-sm font-medium text-red-600 hover:bg-red-50 dark:border-red-900 dark:text-red-400 dark:hover:bg-red-950/40"
+                        className="min-h-11 rounded-lg border border-red-300 px-3 py-2 text-sm font-medium text-red-600 transition-colors hover:bg-red-50 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 dark:border-red-900 dark:text-red-400 dark:hover:bg-red-950/40"
                       >
                         Delete
                       </button>
@@ -78,6 +86,6 @@ export default function AllUsersPage() {
           </table>
         </div>
       )}
-    </>
+    </section>
   )
 }

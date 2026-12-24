@@ -50,6 +50,21 @@ describe('LoginForm', () => {
     expect(fetchMock).not.toHaveBeenCalled()
   })
 
+  it('validates on blur and toggles password visibility', async () => {
+    render(<LoginForm />)
+
+    const username = screen.getByLabelText('Username')
+    await userEvent.click(username)
+    await userEvent.tab()
+    expect(screen.getByText('Username is required.')).toBeTruthy()
+
+    const password = screen.getByLabelText('Password')
+    expect(password.getAttribute('type')).toBe('password')
+    await userEvent.click(screen.getByRole('button', { name: 'Show password' }))
+    expect(password.getAttribute('type')).toBe('text')
+    expect(screen.getByRole('button', { name: 'Hide password' }).getAttribute('aria-pressed')).toBe('true')
+  })
+
   it('posts trimmed credentials, stores the session, and redirects on success', async () => {
     fetchMock.mockResolvedValue(jsonResponse(200, { username: 'admin' }))
     render(<LoginForm />)
@@ -75,9 +90,11 @@ describe('LoginForm', () => {
     await userEvent.type(screen.getByLabelText('Password'), 'wrong')
     await userEvent.click(screen.getByRole('button', { name: 'Log in' }))
 
-    expect(await screen.findByText('Invalid username or password.')).toBeTruthy()
+    expect((await screen.findByRole('alert')).textContent).toContain('Incorrect username or password.')
     expect(replace).not.toHaveBeenCalled()
     expect(getSessionUser()).toBeNull()
+    await userEvent.click(screen.getByRole('button', { name: 'Dismiss notification' }))
+    expect(screen.queryByText('Incorrect username or password.')).toBeNull()
   })
 
   it('shows a generic message when the server error has no body', async () => {
